@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vorthys - Cadastro de Produtos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #f4f7fb;
+            --surface: #ffffff;
+            --surface2: #f0f2f5;
+            --text: #1e293b;
+            --text2: #475569;
+            --border: #cbd5e1;
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --accent: #0ea5e9;
+            --success: #10b981;
+            --shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --font: 'Inter', sans-serif;
+            --transition: 0.3s ease;
+        }
+
+        body.dark {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --surface2: #334155;
+            --text: #e2e8f0;
+            --text2: #94a3b8;
+            --border: #475569;
+            --primary: #818cf8;
+            --primary-hover: #6366f1;
+            --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: background var(--transition), color var(--transition);
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        header {
+            background: var(--surface);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 20px 30px;
+            margin-bottom: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            transition: background var(--transition), box-shadow var(--transition);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-icon {
+            font-size: 2.2rem;
+            color: var(--primary);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .logo-text span {
+            color: var(--primary);
+        }
+
+        header h1 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: var(--text2);
+            flex: 1;
+            text-align: center;
+        }
+
+        nav {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text2);
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            transition: background var(--transition), color var(--transition);
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .theme-toggle {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            padding: 8px 16px;
+            cursor: pointer;
+            color: var(--text);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background var(--transition), border var(--transition);
+        }
+
+        .theme-toggle:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 28px;
+            margin-bottom: 30px;
+        }
+
+        section {
+            background: var(--surface);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px 28px;
+            transition: background var(--transition), box-shadow var(--transition);
+        }
+
+        section h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text);
+        }
+
+        section h2 i {
+            color: var(--primary);
+        }
+
+        fieldset {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 18px 20px;
+            margin-bottom: 18px;
+            transition: border var(--transition);
+        }
+
+        legend {
+            font-weight: 600;
+            color: var(--primary);
+            padding: 0 8px;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--text2);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .form-group label i {
+            color: var(--primary);
+            width: 16px;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--surface2);
+            color: var(--text);
+            font-family: var(--font);
+            font-size: 0.95rem;
+            transition: border var(--transition), background var(--transition), box-shadow var(--transition);
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            padding-top: 6px;
+            flex-wrap: wrap;
+        }
+
+        .radio-group label {
+            font-weight: 400;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+        }
+
+        .radio-group input[type="radio"] {
+            accent-color: var(--primary);
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding-top: 4px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            accent-color: var(--primary);
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .checkbox-group label {
+            font-weight: 400;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 6px;
+            grid-column: 1 / -1;
+        }
+
+        .btn {
+            padding: 10px 26px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: background var(--transition), transform 0.2s, box-shadow var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--surface2);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border);
+            transform: translateY(-2px);
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            min-width: 700px;
+        }
+
+        thead {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        th {
+            padding: 12px 10px;
+            text-align: left;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        th i {
+            margin-right: 6px;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        tbody tr {
+            transition: background var(--transition);
+        }
+
+        tbody tr:hover {
+            background: var(--surface2);
+        }
+
+        .status {
+            display: inline-block;
+            padding: 3px 12px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        .status.sim {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status.nao {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        body.dark .status.sim {
+            background: #064e3b;
+            color: #a7f3d0;
+        }
+        body.dark .status.nao {
+            background: #7f1d1d;
+            color: #fca5a5;
+        }
+
+        tfoot {
+            background: var(--surface2);
+            font-weight: 600;
+        }
+
+        tfoot td {
+            padding: 12px 10px;
+            color: var(--text);
+        }
+
+        footer {
+            background: var(--surface);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 20px 30px;
+            margin-top: auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            transition: background var(--transition), box-shadow var(--transition);
+            color: var(--text2);
+            font-size: 0.9rem;
+        }
+
+        footer i {
+            color: var(--primary);
+            margin-right: 6px;
+        }
+
+        footer .student-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        footer .student-info span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        @media (max-width: 900px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            header h1 {
+                text-align: center;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full-width {
+                grid-column: 1;
+            }
+
+            .btn-group {
+                grid-column: 1;
+            }
+
+            footer {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            footer .student-info {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 12px;
+            }
+
+            section {
+                padding: 16px;
+            }
+
+            header {
+                padding: 16px;
+            }
+
+            .logo-text {
+                font-size: 1.2rem;
+            }
+
+            nav a {
+                padding: 6px 12px;
+                font-size: 0.85rem;
+            }
+
+            .theme-toggle {
+                padding: 6px 12px;
+                font-size: 0.85rem;
+            }
+
+            table {
+                font-size: 0.8rem;
+                min-width: 550px;
+            }
+
+            th,
+            td {
+                padding: 6px 8px;
+            }
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--success);
+            color: #fff;
+            padding: 14px 24px;
+            border-radius: var(--radius-sm);
+            font-weight: 500;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
+            transform: translateY(80px);
+            opacity: 0;
+            transition: all 0.4s ease;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast.error {
+            background: #ef4444;
+        }
+    </style>
+</head>
+<body>
+    <div class="toast" id="toast"><i class="fas fa-check-circle"></i> <span id="toastMessage">Produto cadastrado com sucesso!</span></div>
+
+    <div class="container">
+        <header>
+            <div class="logo-area">
+                <i class="fas fa-boxes-stacked logo-icon"></i>
+                <span class="logo-text">Vorthys<span>Master</span></span>
+            </div>
+            <h1><i class="fas fa-clipboard-list"></i> Cadastro &amp; Consulta de Produtos</h1>
+            <nav>
+                <a href="#form-section"><i class="fas fa-plus-circle"></i> Cadastro</a>
+                <a href="#table-section"><i class="fas fa-table"></i> Produtos</a>
+                <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">
+                    <i class="fas fa-moon"></i>
+                    <span id="themeLabel">Escuro</span>
+                </button>
+            </nav>
+        </header>
+
+        <div class="grid-2">
+            <section id="form-section">
+                <h2><i class="fas fa-pen-to-square"></i> Novo Produto</h2>
+                <form id="productForm">
+                    <fieldset>
+                        <legend><i class="fas fa-cube"></i> Dados do Produto</legend>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="nome"><i class="fas fa-tag"></i> Nome do Produto</label>
+                                <input type="text" id="nome" placeholder="Ex: Teclado Mecânico" required maxlength="100" />
+                            </div>
+                            <div class="form-group">
+                                <label for="categoria"><i class="fas fa-list"></i> Categoria</label>
+                                <select id="categoria" required>
+                                    <option value="">Selecione...</option>
+                                    <option value="Eletrônicos">Eletrônicos</option>
+                                    <option value="Informática">Informática</option>
+                                    <option value="Escritório">Escritório</option>
+                                    <option value="Móveis">Móveis</option>
+                                    <option value="Alimentação">Alimentação</option>
+                                    <option value="Vestuário">Vestuário</option>
+                                    <option value="Outros">Outros</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="quantidade"><i class="fas fa-hashtag"></i> Quantidade</label>
+                                <input type="number" id="quantidade" placeholder="0" min="0" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="valor"><i class="fas fa-dollar-sign"></i> Valor (R$)</label>
+                                <input type="number" id="valor" placeholder="0,00" min="0" step="0.01" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="data"><i class="fas fa-calendar"></i> Data de Cadastro</label>
+                                <input type="date" id="data" required />
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-check-circle"></i> Disponível em Estoque</label>
+                                <div class="radio-group">
+                                    <label><input type="radio" name="disponivel" value="Sim" checked /> Sim</label>
+                                    <label><input type="radio" name="disponivel" value="Não" /> Não</label>
+                                </div>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="descricao"><i class="fas fa-align-left"></i> Descrição</label>
+                                <textarea id="descricao" placeholder="Descrição do produto..." maxlength="500"></textarea>
+                            </div>
+                            <div class="form-group full-width">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="termos" required />
+                                    <label for="termos"><i class="fas fa-file-contract"></i> Aceito os Termos de Cadastro</label>
+                                </div>
+                            </div>
+                            <div class="btn-group">
+                                <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Cadastrar</button>
+                                <button type="reset" class="btn btn-secondary"><i class="fas fa-eraser"></i> Limpar</button>
+                            </div>
+                        </div>
+                    </fieldset>
+                </form>
+            </section>
+
+            <section id="table-section">
+                <h2><i class="fas fa-box-open"></i> Produtos Cadastrados</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th><i class="fas fa-tag"></i> Nome</th>
+                                <th><i class="fas fa-list"></i> Categoria</th>
+                                <th><i class="fas fa-hashtag"></i> Qtd</th>
+                                <th><i class="fas fa-dollar-sign"></i> Valor</th>
+                                <th><i class="fas fa-calendar"></i> Data</th>
+                                <th><i class="fas fa-check-circle"></i> Estoque</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productTableBody">
+                            <tr>
+                                <td>Notebook Dell Inspiron</td>
+                                <td>Informática</td>
+                                <td>12</td>
+                                <td>4.299,00</td>
+                                <td>2025-01-15</td>
+                                <td><span class="status sim">Sim</span></td>
+                            </tr>
+                            <tr>
+                                <td>Monitor LG 27"</td>
+                                <td>Eletrônicos</td>
+                                <td>8</td>
+                                <td>1.899,00</td>
+                                <td>2025-02-02</td>
+                                <td><span class="status sim">Sim</span></td>
+                            </tr>
+                            <tr>
+                                <td>Cadeira Ergonômica</td>
+                                <td>Móveis</td>
+                                <td>5</td>
+                                <td>2.450,00</td>
+                                <td>2025-01-28</td>
+                                <td><span class="status sim">Sim</span></td>
+                            </tr>
+                            <tr>
+                                <td>Teclado Mecânico RGB</td>
+                                <td>Informática</td>
+                                <td>22</td>
+                                <td>349,90</td>
+                                <td>2025-03-10</td>
+                                <td><span class="status sim">Sim</span></td>
+                            </tr>
+                            <tr>
+                                <td>Mouse sem fio</td>
+                                <td>Informática</td>
+                                <td>30</td>
+                                <td>129,90</td>
+                                <td>2025-02-18</td>
+                                <td><span class="status nao">Não</span></td>
+                            </tr>
+                            <tr>
+                                <td>Fone Bluetooth</td>
+                                <td>Eletrônicos</td>
+                                <td>15</td>
+                                <td>279,90</td>
+                                <td>2025-03-01</td>
+                                <td><span class="status sim">Sim</span></td>
+                            </tr>
+                            <tr>
+                                <td>Mesa de Escritório 140cm</td>
+                                <td>Móveis</td>
+                                <td>3</td>
+                                <td>1.890,00</td>
+                                <td>2025-01-05</td>
+                                <td><span class="status sim">Sim</span></td>
+                            </tr>
+                            <tr>
+                                <td>Webcam Full HD</td>
+                                <td>Eletrônicos</td>
+                                <td>10</td>
+                                <td>449,00</td>
+                                <td>2025-03-12</td>
+                                <td><span class="status nao">Não</span></td>
+                            </tr>
+                            <tr>
+                                <td>Carregador USB-C</td>
+                                <td>Eletrônicos</td>
+                                <td>40</td>
+                                <td>89,90</td>
+                                <td>2025-02-20</td>
+                                <td><span class="status sim">Sim</span></td>
+                            </tr>
+                            <tr>
+                                <td>Suporte para Monitor</td>
+                                <td>Escritório</td>
+                                <td>18</td>
+                                <td>199,00</td>
+                                <td>2025-03-05</td>
+                                <td><span class="status sim">Sim</span></td>
+                            </tr>
+                            <tr>
+                                <td>Luminária LED</td>
+                                <td>Escritório</td>
+                                <td>25</td>
+                                <td>149,90</td>
+                                <td>2025-02-14</td>
+                                <td><span class="status sim">Sim</span></td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="6"><i class="fas fa-cubes"></i> Total de produtos: <span id="totalCount">11</span></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <div class="student-info">
+                <span><i class="fas fa-user-graduate"></i> Lucas Almeida Silva</span>
+                <span><i class="fas fa-users"></i> Turma 12A</span>
+                <span><i class="fas fa-code"></i> Curso de Programação Front End</span>
+                <span><i class="fas fa-calendar-alt"></i> 2025</span>
+            </div>
+            <span><i class="fas fa-copyright"></i> VorthysMaster - Todos os direitos reservados</span>
+        </footer>
+    </div>
+
+    <script>
+        const toggleBtn = document.getElementById('themeToggle');
+        const themeLabel = document.getElementById('themeLabel');
+        const body = document.body;
+
+        function setTheme(mode) {
+            if (mode === 'dark') {
+                body.classList.add('dark');
+                themeLabel.textContent = 'Claro';
+                toggleBtn.querySelector('i').className = 'fas fa-sun';
+            } else {
+                body.classList.remove('dark');
+                themeLabel.textContent = 'Escuro';
+                toggleBtn.querySelector('i').className = 'fas fa-moon';
+            }
+            localStorage.setItem('theme', mode);
+        }
+
+        toggleBtn.addEventListener('click', () => {
+            const isDark = body.classList.contains('dark');
+            setTheme(isDark ? 'light' : 'dark');
+        });
+
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        setTheme(savedTheme === 'dark' ? 'dark' : 'light');
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            toastMessage.textContent = message;
+            toast.classList.remove('error');
+            if (isError) toast.classList.add('error');
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function formatCurrency(value) {
+            return parseFloat(value).toLocaleString('pt-BR', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        function cadastrarProduto(event) {
+            event.preventDefault();
+
+            const nome = document.getElementById('nome').value.trim();
+            const categoria = document.getElementById('categoria').value;
+            const quantidade = document.getElementById('quantidade').value;
+            const valor = document.getElementById('valor').value;
+            const data = document.getElementById('data').value;
+            const disponivel = document.querySelector('input[name="disponivel"]:checked').value;
+            const descricao = document.getElementById('descricao').value.trim();
+
+            if (!nome || !categoria || quantidade === '' || valor === '' || !data) {
+                showToast('Preencha todos os campos obrigatórios.', true);
+                return;
+            }
+
+            if (parseInt(quantidade) < 0 || parseFloat(valor) < 0) {
+                showToast('Quantidade e valor não podem ser negativos.', true);
+                return;
+            }
+
+            const valorFormatado = formatCurrency(valor);
+            const tbody = document.getElementById('productTableBody');
+            const tr = document.createElement('tr');
+            const statusClass = disponivel === 'Sim' ? 'sim' : 'nao';
+
+            tr.innerHTML = `
+                <td>${escapeHtml(nome)}</td>
+                <td>${escapeHtml(categoria)}</td>
+                <td>${quantidade}</td>
+                <td>${valorFormatado}</td>
+                <td>${data}</td>
+                <td><span class="status ${statusClass}">${disponivel}</span></td>
+            `;
+
+            tbody.appendChild(tr);
+
+            const rows = tbody.querySelectorAll('tr').length;
+            document.getElementById('totalCount').textContent = rows;
+
+            showToast('Produto cadastrado com sucesso!');
+            document.getElementById('productForm').reset();
+            document.getElementById('data').value = new Date().toISOString().split('T')[0];
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('productForm');
+            form.addEventListener('submit', cadastrarProduto);
+
+            const dataInput = document.getElementById('data');
+            if (dataInput) {
+                const hoje = new Date().toISOString().split('T')[0];
+                dataInput.value = hoje;
+            }
+        });
+    </script>
+</body>
+</html>
